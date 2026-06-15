@@ -79,7 +79,7 @@ Notes on Phase 3 Logic:
 * Visual inspection of the data revealed that while the onset of Phase 3 is characterized by a dramatic and sudden jump in torque values, this transition point does not necessarily coincide with the absolute maximum or minimum peaks of the signal. In most trials, these extreme global extrema occur near the middle of Phase 3 rather than at its boundary. Consequently, the algorithm explicitly targets the maximum rate of change (gradient) rather than searching for peak amplitudes.
 
 
-## Phase 4: Rhythmic Stabilization (Attenuating Oscillations)
+## Phase 4: Rhythmic Stabilization
 To detect the onset of Phase 4, we evaluated three criteria using a sliding window of 6 samples (`max(6, window_size // 8)`):
 1. Signal Activity: Ensuring the torque signal is still active and has not yet fully decayed.
 2. Post-Peak Attenuation: Ensuring the torque has subsided from its absolute maximum spikes.
@@ -123,7 +123,7 @@ Notes on Phase 5 Logic:
 * Visual analysis of the datasets clearly indicated that following a physical pull disruption, the robot's torque values do not necessarily return to their exact pre-pull numeric baselines. Due to changes in the robot's final posture or localized balance adjustments, the signal often stabilizes at a new steady-state value. Consequently, the defining mathematical characteristic of Phase 5 is the asymptotic stability (near-zero rate of change) of the signal rather than its absolute amplitude.
 
 
-## Final Aggregation (Multi-Signal Consensus)
+## Final Aggregation
 Finally, after partitioning each individual torque signal into its five respective phases, we computed the median value across all signal-specific estimations for each phase boundary. (The median was favored over the mean to filter out extreme localized noise and outliers.)
 
 **Detailed Aggregation Methodology:**
