@@ -22,24 +22,24 @@ The GO2 robot has 4 legs, each featuring 3 joints (motors):
 We developed code to read the torque values of each motor at every instance the robot broadcasts data (approximately every 2 milliseconds). The code saves this data into a new file named _motor_data.txt_.
 
 ### The _all_motors.py_ Script:
-* Utilizes DDS (Data Distribution Service) – a standard robotics communication protocol.
-* Listens to the "rt/lowstate" topic, which broadcasts real-time motor states.
-* Upon receiving a state update from the robot (every ~2ms), it:
-> * Reads the estimated torque (tau_est) for each motor.
-> * Writes the torque in Newton-meters (Nm) for each joint to the motor_data.txt file.
+> Utilizes DDS (Data Distribution Service) – a standard robotics communication protocol.
+> Listens to the "rt/lowstate" topic, which broadcasts real-time motor states.
+> Upon receiving a state update from the robot (every ~2ms), it:
+> > Reads the estimated torque (tau_est) for each motor.
+> > Writes the torque in Newton-meters (Nm) for each joint to the motor_data.txt file.
 
 Output Example:
-`Plaintext`
-`Motor Data Update`
-`===================================`
-`Front Right (FR):`
-  `Hip (Motor 0): 1.25 Nm`
-  `Thigh (Motor 1): 3.40 Nm`
-  `Calf (Motor 2): 2.10 Nm`
+`Plaintext
+Motor Data Update
+===================================
+Front Right (FR):
+  Hip (Motor 0): 1.25 Nm
+  Thigh (Motor 1): 3.40 Nm
+  Calf (Motor 2): 2.10 Nm
 
-`Front Left (FL):`
-  `Hip (Motor 3): 1.30 Nm`
-  `...`
+Front Left (FL):
+  Hip (Motor 3): 1.30 Nm
+  ...`
 
 Subsequently, we developed an enhanced script that performs the same function (extracting torque values into _motor_data.txt_) while additionally recording the exact angle of each motor at that same timestamp, also at 2ms intervals:
 
