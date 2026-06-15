@@ -23,9 +23,13 @@ We developed code to read the torque values of each motor at every instance the 
 
 ### The _all_motors.py_ Script:
 > Utilizes DDS (Data Distribution Service) – a standard robotics communication protocol.
+
 > Listens to the "rt/lowstate" topic, which broadcasts real-time motor states.
+
 > Upon receiving a state update from the robot (every ~2ms), it:
+
 > > Reads the estimated torque (tau_est) for each motor.
+
 > > Writes the torque in Newton-meters (Nm) for each joint to the motor_data.txt file.
 
 Output Example:
