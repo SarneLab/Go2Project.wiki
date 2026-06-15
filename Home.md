@@ -36,7 +36,7 @@ We developed code to read the torque values of each motor at every instance the 
 Output Example:
 
 
-Motor Data Update
+`Motor Data Update
 
 ===================================
 
@@ -53,14 +53,14 @@ Front Left (FL):
 
   Hip (Motor 3): 1.30 Nm
 
-  ...
+  ...`
 
 
 Subsequently, we developed an enhanced script that performs the same function (extracting torque values into _motor_data.txt_) while additionally recording the exact angle of each motor at that same timestamp, also at 2ms intervals:
 
 ### The _motor_and_angle.py_ Script:
-* Connects to the robot in the same manner as all_motors.py (via DDS, listening to "rt/lowstate").
-* Upon receiving a state update from the robot (every ~2ms), it:
+> Connects to the robot in the same manner as all_motors.py (via DDS, listening to "rt/lowstate").
+> Upon receiving a state update from the robot (every ~2ms), it:
 > * Reads the estimated torque (tau_est) for each motor.
 > * Reads the joint angle (q) for each motor, representing its current position/pose.
 > * Writes both parameters to the motor_data.txt file:
