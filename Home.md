@@ -32,18 +32,29 @@ We developed code to read the torque values of each motor at every instance the 
 
 > > Writes the torque in Newton-meters (Nm) for each joint to the motor_data.txt file.
 
+
 Output Example:
-`Plaintext
+
+
 Motor Data Update
+
 ===================================
+
 Front Right (FR):
+
   Hip (Motor 0): 1.25 Nm
+
   Thigh (Motor 1): 3.40 Nm
+
   Calf (Motor 2): 2.10 Nm
 
+
 Front Left (FL):
+
   Hip (Motor 3): 1.30 Nm
-  ...`
+
+  ...
+
 
 Subsequently, we developed an enhanced script that performs the same function (extracting torque values into _motor_data.txt_) while additionally recording the exact angle of each motor at that same timestamp, also at 2ms intervals:
 
@@ -57,22 +68,38 @@ Subsequently, we developed an enhanced script that performs the same function (e
 > > * Angle in radians (rad)
 
 Output Example:
-`Plaintext`
+
 `Motor Data Update`
+
 `===================================`
+
 `Front Right (FR):`
+
   `Hip (Motor 0):`
+
     `- Torque: 1.25 Nm`
+
     `- Angle: 0.523 rad`
+
   `Thigh (Motor 1):`
+
     `- Torque: 3.40 Nm`
+
     `- Angle: -0.785 rad`
+
   `Calf (Motor 2):`
+
     `- Torque: 2.10 Nm`
+
     `- Angle: 1.571 rad`
 
+
 `Front Left (FL):`
+
   `Hip (Motor 3):`
+
     `- Torque: 1.30 Nm`
+
     `- Angle: 0.510 rad`
+
   `...`
