@@ -19,9 +19,10 @@ The GO2 robot has 4 legs, each featuring 3 joints (motors):
 * 4 Legs: Front Right (FR), Front Left (FL), Rear Right (RR), Rear Left (RL)
 * 3 Joints per leg: Hip, Thigh, Calf
 * Total: 12 motors (4×3).
+
 We developed a script to read the torque values of each motor at every instance the robot broadcasts data (approximately every 2 milliseconds). The code saves this data into a new file named _motor_data.txt_.
 
-### The [[all_motors.py](https://github.com/hadarasheri/Go2Project/blob/main/all_motors.py)](https://github.com/hadarasheri/Go2Project/blob/main/all_motors.py) Script:
+### The [all_motors.py](https://github.com/hadarasheri/Go2Project/blob/main/all_motors.py) Script:
 > * Utilizes DDS (Data Distribution Service) – a standard robotics communication protocol.
 > * Listens to the "rt/lowstate" topic, which broadcasts real-time motor states.
 > * Upon receiving a state update from the robot (every ~2ms), it:
@@ -34,7 +35,9 @@ Output Example:
 
 _Motor Data Update_
 
+
 _===================================_
+
 
 _Front Right (FR):_
 
@@ -43,6 +46,7 @@ _Front Right (FR):_
   _Thigh (Motor 1): 3.40 Nm_
 
   _Calf (Motor 2): 2.10 Nm_
+
 
 
 _Front Left (FL):_
@@ -54,7 +58,7 @@ _Front Left (FL):_
 
 Subsequently, we developed an enhanced script that performs the same function (extracting torque values into _motor_data.txt_) while additionally recording the exact angle of each motor at that same timestamp, also at 2ms intervals:
 
-### The _motor_and_angle.py_ Script:
+### The [motor_and_angle.py](https://github.com/hadarasheri/Go2Project/blob/main/motor_and_angle.py) Script:
 > * Connects to the robot in the same manner as all_motors.py (via DDS, listening to "rt/lowstate").
 > * Upon receiving a state update from the robot (every ~2ms), it:
 > > * Reads the estimated torque (tau_est) for each motor.
@@ -63,25 +67,41 @@ Subsequently, we developed an enhanced script that performs the same function (e
 > > > * Torque in Newton-meters (Nm)
 > > > * Angle in radians (rad)
 
-Output Example:
+Output Example: 
 
 Motor Data Update
+
 ===================================
+
 Front Right (FR):
+
   Hip (Motor 0):
+
     - Torque: 1.25 Nm
+
     - Angle: 0.523 rad
+
   Thigh (Motor 1):
+
     - Torque: 3.40 Nm
+
     - Angle: -0.785 rad
+
   Calf (Motor 2):
+
     - Torque: 2.10 Nm
+
     - Angle: 1.571 rad
 
+
 Front Left (FL):
+
   Hip (Motor 3):
+
     - Torque: 1.30 Nm
+
     - Angle: 0.510 rad
+
   ...
 
 
@@ -89,12 +109,17 @@ Front Left (FL):
 ## IMU Data
 
 The GO2 robot's IMU (Inertial Measurement Unit) provides three types of measurements:
+
 Accelerometer: Measures acceleration along three axes [x, y, z] to detect motion and tilt.
+
 Gyroscope: Measures angular velocity along three axes [x, y, z] to detect rotation.
+
 RPY (Roll, Pitch, Yaw): Represents the robot's orientation angles across three directional axes:
+
 * Roll: Side-to-side tilt.
 * Pitch: Forward/backward tilt.
 * Yaw: Horizontal rotation (heading/turning).
+
 Total: 9 IMU values per measurement (3 + 3 + 3).
 
 We developed a script to read the IMU data at every instance the robot broadcasts information (approximately every 2 milliseconds) and record it into a CSV file named _imu_from_lowstate.csv_.
@@ -110,10 +135,15 @@ We developed a script to read the IMU data at every instance the robot broadcast
 > > * Writes all 10 values (timestamp + 9 measurements) as a new row in the CSV file.
 
 Output Example:
+
 timestamp,acc_x,acc_y,acc_z,gyro_x,gyro_y,gyro_z,roll,pitch,yaw
+
 1700000000.123,-0.05,0.02,9.81,0.001,-0.002,0.000,0.034,-0.012,1.571
+
 1700000000.125,-0.04,0.03,9.80,0.002,-0.001,0.001,0.035,-0.011,1.572
+
 1700000000.127,-0.06,0.01,9.82,0.000,-0.003,0.000,0.033,-0.013,1.571
+
 ...
 
 
@@ -122,17 +152,23 @@ timestamp,acc_x,acc_y,acc_z,gyro_x,gyro_y,gyro_z,roll,pitch,yaw
 Once we established a method to extract the required data from the robot, our goal was to record this information during various leash pulls while the robot remained in a static state (powered on and standing, but not walking). This was done to compile a comprehensive and diverse dataset for the model to learn from.
 
 We categorized the target pull types based on the following parameters:
+
 Horizontal Angle: Measured clockwise around the robot at: 0, 45, 90, 135, 180, 225, 270, 315. At 0, the person pulling stands directly facing the robot and pulls the robot toward them.
+
 Vertical Angle (Pull Height): 15, 45.
+
 Pull Duration: 1 second, 3 seconds.
+
 Repetitions: Each unique pull configuration was repeated 10 times, resulting in a total of 8×2×2×10 = 320 recorded pulls.
 
 We developed a structured script ([static_pull_info.py](https://github.com/hadarasheri/Go2Project/blob/main/static_pull_info.py)) based on our previous codebases to log these 320 pulls. For each pull, the following data was sampled at a frequency of 50 Hz (approximately every 20ms):
+
 * Relative Timestamp: Resets to 0 at the start of each measurement.
 * 9 IMU Values: Accelerometer (3) + Gyroscope (3) + RPY angles (3).
 * IMU Temperature: Readings from the internal temperature sensor.
 * 12 Motor Angles: The joint position (q) for each of the 12 motors.
 * 12 Torque Values: The estimated torque (tau_est) for each motor.
+
 Total: 34 values per row (1 timestamp + 10 IMU/temperature values + 12 motor angles + 12 torque values).
 
 The script is highly user-friendly: it guides the operator by specifying exactly which pull configuration to execute next, allows a pull to be repeated if executed incorrectly, and supports pausing and resuming from the exact same checkpoint. (A lab assistant performed the pull measurements for us using this script. His pulls were strong enough to displace the robot from its equilibrium, forcing it to step in place to restore balance after each pull.)
@@ -140,9 +176,13 @@ The script is highly user-friendly: it guides the operator by specifying exactly
 The code saves each individual pull as a CSV file inside the [static_pull_data](https://github.com/hadarasheri/Go2Project/tree/main/static_pull_data) directory, using a unique naming convention that describes the precise configuration. For example, [static_pull_h0_v15_t1_rep1.csv](https://github.com/hadarasheri/Go2Project/blob/main/static_pull_data/static_pull_h0_v15_t1_rep1.csv) represents a horizontal angle of 0, a vertical angle of 15, a duration of 1 second, and the first repetition of this pull.
 
 Sample Output for a Single Pull Log:
+
 timestamp,acc_x,acc_y,acc_z,gyro_x,gyro_y,gyro_z,roll,pitch,yaw,imu_temp,FR_Hip_angle,FR_Thigh_angle,...,RL_Calf_torque
+
 0.000,-0.05,0.02,9.81,0.001,-0.002,0.000,0.034,-0.012,1.571,42.5,0.523,1.234,...,2.10
+
 0.020,-0.04,0.03,9.80,0.002,-0.001,0.001,0.035,-0.011,1.572,42.5,0.525,1.235,...,2.12
+
 ...
 
 
@@ -200,21 +240,32 @@ To evaluate our model, we initially created a custom test set saved in the [test
 The machine learning model itself was implemented in [train_model.py](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/train_model.py), where a Decision Tree was trained on our complete dataset. The resulting trained model was exported as a .pkl file. The hyperparameters of the learning algorithm were configured as follows:
 
 DecisionTreeClassifier(
+
     max_depth=None,           # No limit on tree depth
+
     min_samples_split=5,      # Minimum of 5 samples required to split an internal node
+
     min_samples_leaf=2,       # Minimum of 2 samples required to be at a leaf node
+
     criterion='gini',         # Measure of node impurity (homogeneity of samples)
+
     random_state=42           # Random seed ensuring reproducibility
+
 )
+
 
 Prior to training, Z-score normalization was applied to each collected feature using the formula: z = (x - μ) / σ
 
 
 Next, we evaluated the Decision Tree's performance on our custom test set using the script [test_model.py](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/test_model.py). For each test pull, we extracted the 72 features, normalized them, and traversed the trained tree to reach a leaf node prediction. The model predicted the correct direction for only 1 out of the 8 pulls (the full results are visualized in [test_result.png](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/test_results.png)).
 
+![alt](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/test_results.png)
+
 In an attempt to debug and improve the model, we plotted the pulls from our custom test set. Visual inspection revealed that our test measurements were drastically different from the baseline pulls that the lab assistant had performed for the dataset (the two comparative plots are located in the test_set folder). From this, we realized that the current pulls were significantly stronger than ours.
 
 Consequently, we decided to discard the custom test set and pivot to an 80/20 train/test split configuration using our main dataset. This was implemented in [train_and_test_model.py](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/train_and_test_model.py). The model architecture and hyperparameters remained identical to the previous iteration; the only difference was the 80/20 data partitioning. As seen in [train_test_comparison.png](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/train_test_comparison.png), the classification accuracy on the 20% test set was poor, yielding only 10.9%.
+
+![alt](https://github.com/hadarasheri/Go2Project/blob/main/torque_model/train_test_comparison.png)
 
 We had also compiled a separate directory named [strong_test_pull_torque](https://github.com/hadarasheri/Go2Project/tree/main/strong_test_pulls_torque) containing 8 stronger test pulls that better resembled the dataset's characteristics. However, seeing that the model failed to generalize well even on a validation split taken directly from the training dataset itself, we concluded there was no point in testing it against the strong pulls; the core issue lies within the model's performance itself.
 
