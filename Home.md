@@ -197,6 +197,12 @@ Non-Torque Graph: The second plot includes all recorded metrics except for torqu
 
 The three graphs for the sample pull h0_v15_t1_rep1 are attached below as examples:
 
+![alt](https://github.com/hadarasheri/Go2Project/blob/main/full_data_graphs/full_data_plot_h0_v15_t1_rep1.png)
+
+![alt](https://github.com/hadarasheri/Go2Project/blob/main/torque_graphs/torque_plot_h0_v15_t1_rep1.png)
+
+![alt](https://github.com/hadarasheri/Go2Project/blob/main/no_torque_graphs/no_torque_plot_h0_v15_t1_rep1.png)
+
 
 After deciding to focus on the two separated graph types, we developed two scripts ([t_graphs_to_pp.py](https://github.com/hadarasheri/Go2Project/blob/main/t_graphs_to_pp.py) and [no_t_graphs_to_pp.py](https://github.com/hadarasheri/Go2Project/blob/main/no_t_graphs_to_pp.py)) to compile all the plots into two PowerPoint presentations titled [torque_plots_by_angle.pptx](https://github.com/hadarasheri/Go2Project/blob/main/no_torque_plots_by_angle.pptx) and [no_torque_plots_by_angle.pptx](https://github.com/hadarasheri/Go2Project/blob/main/torque_plots_by_angle.pptx). The objective was to display the images side-by-side to facilitate the identification of underlying patterns.
 
